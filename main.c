@@ -35,7 +35,6 @@
 #include "tm4c123gh6pm.h"
 
 /* Private variables -------------------------------------------------------------------------------*/
-static PLL_Handle_t pll_handle;
 static uint32_t ClockFreq = 0;
 static bool statepin = false;
 static uint32_t delay = 1;
@@ -89,8 +88,7 @@ int main(void)
 static void SystemConfig(void)
 {
 	//Initialize PLL to 80 MHz
-	PLL_Status_t status = PLL_API.init(&pll_handle,
-	                                   MHz40);
+	PLL_Status_t status = PLL_API.init(MHz40);
 	
 	if(status != PLL_STATUS_SUCCESS) {
 		while(true) {};
